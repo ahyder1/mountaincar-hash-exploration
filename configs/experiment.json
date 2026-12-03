@@ -1,0 +1,42 @@
+{
+  "environment": {
+    "id": "MountainCar-v0",
+    "max_episode_steps": 200
+  },
+  "training": {
+    "seeds": [11, 29, 47, 71, 97],
+    "total_environment_steps": 50000,
+    "device": "cpu"
+  },
+  "dqn": {
+    "hidden_sizes": [64, 64],
+    "activation": "relu",
+    "optimizer": "adam",
+    "learning_rate": 0.001,
+    "loss": "huber",
+    "gamma": 0.99,
+    "replay_capacity": 50000,
+    "batch_size": 64,
+    "learning_starts_steps": 1000,
+    "train_every_steps": 4,
+    "target_sync_every_steps": 1000,
+    "epsilon_start": 1.0,
+    "epsilon_end": 0.05,
+    "epsilon_linear_decay_steps": 20000,
+    "bootstrap_on_time_limit": true
+  },
+  "exploration": {
+    "bonus_beta": 0.25,
+    "rounded_sha256_bin_widths": [0.06, 0.005],
+    "simhash_bits": [4, 8, 16],
+    "variants": ["baseline", "sha256_raw", "sha256_rounded", "simhash_4", "simhash_8", "simhash_16"]
+  },
+  "evaluation": {
+    "interval_environment_steps": 5000,
+    "reset_seed_start": 10000,
+    "episodes_per_checkpoint": 20,
+    "epsilon": 0.0,
+    "training_return_window_episodes": 100,
+    "coverage_grid_shape": [30, 30]
+  }
+}

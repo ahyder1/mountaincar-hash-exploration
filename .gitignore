@@ -1,0 +1,31 @@
+# Course handouts kept locally, at any folder depth.
+Project_Description*.docx
+Environment_Suggestions*.docx
+
+# Local document review files.
+/tmp/
+
+# Python environments, build products, and caches.
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# Generated training outputs. Share selected results through results/.
+/runs/*
+!/runs/.gitkeep
+*.pt
+*.pth
+*.ckpt
+
+# Local editor and OS files.
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
